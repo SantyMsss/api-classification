@@ -1,0 +1,95 @@
+# Test API Clasificador de Imágenes
+
+### 1. Endpoint principal - Información de la API
+GET http://127.0.0.1:8000/
+Accept: application/json
+
+###
+
+### 2. Health Check - Estado de la API
+GET http://127.0.0.1:8000/health
+Accept: application/json
+
+###
+
+### 3. Información del modelo actual
+GET http://127.0.0.1:8000/model/info
+Accept: application/json
+
+###
+
+### 4. Categorías del modelo (requiere modelo entrenado)
+GET http://127.0.0.1:8000/model/categories
+Accept: application/json
+
+###
+
+### 5. Entrenar modelo desde ZIP (requiere archivo ZIP con imágenes)
+# POST http://127.0.0.1:8000/train/zip
+# Content-Type: multipart/form-data
+# 
+# file=@imagenes.zip
+# test_size=0.2
+
+###
+
+### 6. Clasificar imagen individual (requiere modelo entrenado)
+# POST http://127.0.0.1:8000/classify/image
+# Content-Type: multipart/form-data
+# 
+# file=@imagen_prueba.jpg
+
+###
+
+### 7. Clasificar imágenes desde ZIP (requiere modelo entrenado)
+# POST http://127.0.0.1:8000/classify/zip
+# Content-Type: multipart/form-data
+# 
+# file=@imagenes_clasificar.zip
+
+###
+
+### 8. Clasificar imagen en base64 (requiere modelo entrenado)
+POST http://127.0.0.1:8000/classify/base64
+Content-Type: application/json
+
+{
+  "image": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChAGA6xs6gwAAAABJRU5ErkJggg==",
+  "filename": "imagen_ejemplo.png"
+}
+
+###
+
+### 9. Guardar modelo entrenado
+POST http://127.0.0.1:8000/model/save?filename=mi_modelo.pkl
+Accept: application/json
+
+###
+
+### 10. Cargar modelo guardado
+POST http://127.0.0.1:8000/model/load?filename=mi_modelo.pkl
+Accept: application/json
+
+###
+
+### 11. Endpoint de compatibilidad
+GET http://127.0.0.1:8000/hello/User
+Accept: application/json
+
+###
+
+# NOTAS DE USO:
+# 
+# Para usar los endpoints que requieren archivos:
+# 1. Descomente las líneas correspondientes
+# 2. Reemplace @archivo.zip por la ruta real del archivo
+# 3. Asegúrese de que los archivos existan
+#
+# Para entrenar un modelo:
+# 1. Prepare un ZIP con imágenes nombradas apropiadamente
+#    Ejemplo: gato1.jpg, gato2.png, perro1.jpg, perro2.jpeg
+# 2. Use el endpoint /train/zip
+# 3. Una vez entrenado, puede usar los endpoints de clasificación
+#
+# Documentación interactiva disponible en:
+# http://127.0.0.1:8000/docs
